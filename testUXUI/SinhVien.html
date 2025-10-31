@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ thống Quản lý Học phí - PTIT</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Màn hình Đăng nhập -->
+    <div id="login-screen" class="screen active">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="logo-section">
+                    <div class="logo-circle">PTIT</div>
+                    <h1>Học viện Công nghệ Bưu chính Viễn thông</h1>
+                    <p class="subtitle">Hệ thống Quản lý Học phí</p>
+                </div>
+            </div>
+            <div class="login-card">
+                <h2>Đăng nhập Sinh viên</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="username">Tên đăng nhập</label>
+                        <input type="text" id="username" placeholder="Nhập mã sinh viên" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Mật khẩu</label>
+                        <input type="password" id="password" placeholder="Nhập mật khẩu" required>
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox"> Ghi nhớ đăng nhập
+                        </label>
+                        <a href="#" class="forgot-password">Quên mật khẩu?</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-large">Đăng nhập</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Màn hình Dashboard -->
+    <div id="dashboard-screen" class="screen">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <div class="logo-small">PTIT</div>
+                <span>Quản lý Học phí</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#" class="nav-link active" onclick="showScreen('dashboard-screen')">Trang chủ</a>
+                <a href="#" class="nav-link" onclick="showScreen('payment-screen')">Thanh toán</a>
+                <a href="#" class="nav-link" onclick="showScreen('history-screen')">Lịch sử GD</a>
+                <a href="#" class="nav-link" onclick="showScreen('profile-screen')">Thông tin</a>
+            </div>
+            <div class="nav-user">
+                <span class="user-name">Nguyễn Văn A</span>
+                <button class="btn-logout" onclick="logout()">Đăng xuất</button>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div class="welcome-banner">
+                <h2>Xin chào, Nguyễn Văn A</h2>
+                <p>Mã sinh viên: B21DCCN001 | Lớp: D21CQCN01-B</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card debt-card">
+                    <div class="card-header">
+                        <h3>Tổng công nợ hiện tại</h3>
+                        <span class="badge badge-warning">Cần thanh toán</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="debt-amount">15.500.000 đ</div>
+                        <div class="debt-details">
+                            <div class="detail-item">
+                                <span>Học phí kỳ 1/2024-2025</span>
+                                <span class="amount">8.000.000 đ</span>
+                            </div>
+                            <div class="detail-item">
+                                <span>Học phí kỳ 2/2024-2025</span>
+                                <span class="amount">7.500.000 đ</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-large" onclick="showScreen('payment-screen')">
+                            Thanh toán ngay
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card notification-card">
+                    <div class="card-header">
+                        <h3>Thông báo quan trọng</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="notification-item urgent">
+                            <div class="notification-icon">!</div>
+                            <div class="notification-content">
+                                <h4>Hạn nộp học phí kỳ 1/2024-2025</h4>
+                                <p>Thời hạn: 31/12/2024</p>
+                                <span class="time-left">Còn 15 ngày</span>
+                            </div>
+                        </div>
+                        <div class="notification-item">
+                            <div class="notification-icon">i</div>
+                            <div class="notification-content">
+                                <h4>Thông báo về học phí kỳ 2</h4>
+                                <p>Học phí kỳ 2 đã được cập nhật. Vui lòng kiểm tra.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <h3>Tình trạng thanh toán</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <svg class="pie-chart" viewBox="0 0 200 200">
+                                <circle cx="100" cy="100" r="80" fill="none" stroke="#e8bebf" stroke-width="40" 
+                                        stroke-dasharray="251.2 251.2" transform="rotate(-90 100 100)"></circle>
+                                <circle cx="100" cy="100" r="80" fill="none" stroke="#b73438" stroke-width="40" 
+                                        stroke-dasharray="125.6 251.2" transform="rotate(-90 100 100)"></circle>
+                                <text x="100" y="95" text-anchor="middle" class="chart-label">50%</text>
+                                <text x="100" y="115" text-anchor="middle" class="chart-sublabel">Đã nộp</text>
+                            </svg>
+                        </div>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: #b73438;"></span>
+                                <span>Đã nộp: 15.500.000 đ</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: #e8bebf;"></span>
+                                <span>Còn nợ: 15.500.000 đ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card quick-stats">
+                    <div class="card-header">
+                        <h3>Thống kê nhanh</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="stat-item">
+                            <div class="stat-label">Tổng học phí năm học</div>
+                            <div class="stat-value">31.000.000 đ</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Đã thanh toán</div>
+                            <div class="stat-value success">15.500.000 đ</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Số giao dịch thành công</div>
+                            <div class="stat-value">3 giao dịch</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Màn hình Thanh toán -->
+    <div id="payment-screen" class="screen">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <div class="logo-small">PTIT</div>
+                <span>Quản lý Học phí</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#" class="nav-link" onclick="showScreen('dashboard-screen')">Trang chủ</a>
+                <a href="#" class="nav-link active" onclick="showScreen('payment-screen')">Thanh toán</a>
+                <a href="#" class="nav-link" onclick="showScreen('history-screen')">Lịch sử GD</a>
+                <a href="#" class="nav-link" onclick="showScreen('profile-screen')">Thông tin</a>
+            </div>
+            <div class="nav-user">
+                <span class="user-name">Nguyễn Văn A</span>
+                <button class="btn-logout" onclick="logout()">Đăng xuất</button>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div class="page-header">
+                <h2>Thanh toán học phí</h2>
+                <p>Chọn các khoản học phí cần thanh toán</p>
+            </div>
+
+            <div class="payment-grid">
+                <div class="payment-list">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Danh sách khoản phí</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="fee-item">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" class="fee-checkbox" data-amount="8000000" checked>
+                                    <div class="fee-info">
+                                        <h4>Học phí kỳ 1/2024-2025</h4>
+                                        <p>Hạn nộp: 31/12/2024</p>
+                                        <span class="badge badge-warning">Chưa thanh toán</span>
+                                    </div>
+                                    <div class="fee-amount">8.000.000 đ</div>
+                                </label>
+                            </div>
+                            <div class="fee-item">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" class="fee-checkbox" data-amount="7500000" checked>
+                                    <div class="fee-info">
+                                        <h4>Học phí kỳ 2/2024-2025</h4>
+                                        <p>Hạn nộp: 31/05/2025</p>
+                                        <span class="badge badge-warning">Chưa thanh toán</span>
+                                    </div>
+                                    <div class="fee-amount">7.500.000 đ</div>
+                                </label>
+                            </div>
+                            <div class="fee-item disabled">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" disabled>
+                                    <div class="fee-info">
+                                        <h4>Học phí kỳ 2/2023-2024</h4>
+                                        <p>Đã thanh toán: 15/06/2024</p>
+                                        <span class="badge badge-success">Đã thanh toán</span>
+                                    </div>
+                                    <div class="fee-amount">7.500.000 đ</div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="payment-summary">
+                    <div class="card sticky-card">
+                        <div class="card-header">
+                            <h3>Tổng thanh toán</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="summary-item">
+                                <span>Số khoản đã chọn:</span>
+                                <span id="selected-count">2</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Tạm tính:</span>
+                                <span id="subtotal">15.500.000 đ</span>
+                            </div>
+                            <div class="summary-divider"></div>
+                            <div class="summary-total">
+                                <span>Tổng cộng:</span>
+                                <span id="total-amount">15.500.000 đ</span>
+                            </div>
+                            <div class="payment-actions">
+                                <button class="btn btn-success btn-large" onclick="simulatePayment('success')">
+                                    Demo: Thanh toán thành công
+                                </button>
+                                <button class="btn btn-danger btn-large" onclick="simulatePayment('fail')">
+                                    Demo: Thanh toán thất bại
+                                </button>
+                            </div>
+                            <div class="payment-note">
+                                <p><strong>Lưu ý:</strong> Đây là chế độ demo. Trong thực tế, bạn sẽ được chuyển đến cổng thanh toán an toàn.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Màn hình Lịch sử Giao dịch -->
+    <div id="history-screen" class="screen">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <div class="logo-small">PTIT</div>
+                <span>Quản lý Học phí</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#" class="nav-link" onclick="showScreen('dashboard-screen')">Trang chủ</a>
+                <a href="#" class="nav-link" onclick="showScreen('payment-screen')">Thanh toán</a>
+                <a href="#" class="nav-link active" onclick="showScreen('history-screen')">Lịch sử GD</a>
+                <a href="#" class="nav-link" onclick="showScreen('profile-screen')">Thông tin</a>
+            </div>
+            <div class="nav-user">
+                <span class="user-name">Nguyễn Văn A</span>
+                <button class="btn-logout" onclick="logout()">Đăng xuất</button>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div class="page-header">
+                <h2>Lịch sử giao dịch</h2>
+                <p>Danh sách các giao dịch thanh toán học phí</p>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Mã giao dịch</th>
+                                    <th>Ngày giao dịch</th>
+                                    <th>Nội dung</th>
+                                    <th>Số tiền</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>GD202410001</strong></td>
+                                    <td>15/10/2024 14:30</td>
+                                    <td>Học phí kỳ 2/2023-2024</td>
+                                    <td class="amount-cell">7.500.000 đ</td>
+                                    <td><span class="badge badge-success">Thành công</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline" onclick="viewReceipt('GD202410001')">
+                                            Xem biên lai
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>GD202409002</strong></td>
+                                    <td>20/09/2024 10:15</td>
+                                    <td>Học phí kỳ 1/2023-2024</td>
+                                    <td class="amount-cell">8.000.000 đ</td>
+                                    <td><span class="badge badge-success">Thành công</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline" onclick="viewReceipt('GD202409002')">
+                                            Xem biên lai
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>GD202408003</strong></td>
+                                    <td>12/08/2024 16:45</td>
+                                    <td>Học phí kỳ 2/2022-2023</td>
+                                    <td class="amount-cell">7.500.000 đ</td>
+                                    <td><span class="badge badge-danger">Thất bại</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline" disabled>
+                                            Không có biên lai
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>GD202407004</strong></td>
+                                    <td>05/07/2024 09:20</td>
+                                    <td>Học phí kỳ 1/2022-2023</td>
+                                    <td class="amount-cell">8.000.000 đ</td>
+                                    <td><span class="badge badge-success">Thành công</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline" onclick="viewReceipt('GD202407004')">
+                                            Xem biên lai
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Màn hình Thông tin cá nhân -->
+    <div id="profile-screen" class="screen">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <div class="logo-small">PTIT</div>
+                <span>Quản lý Học phí</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#" class="nav-link" onclick="showScreen('dashboard-screen')">Trang chủ</a>
+                <a href="#" class="nav-link" onclick="showScreen('payment-screen')">Thanh toán</a>
+                <a href="#" class="nav-link" onclick="showScreen('history-screen')">Lịch sử GD</a>
+                <a href="#" class="nav-link active" onclick="showScreen('profile-screen')">Thông tin</a>
+            </div>
+            <div class="nav-user">
+                <span class="user-name">Nguyễn Văn A</span>
+                <button class="btn-logout" onclick="logout()">Đăng xuất</button>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div class="page-header">
+                <h2>Thông tin cá nhân</h2>
+                <p>Quản lý thông tin tài khoản của bạn</p>
+            </div>
+
+            <div class="profile-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Thông tin sinh viên</h3>
+                        <span class="badge badge-info">Chỉ xem</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label>Mã sinh viên</label>
+                            <input type="text" value="B21DCCN001" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label>Họ và tên</label>
+                            <input type="text" value="Nguyễn Văn A" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label>Lớp</label>
+                            <input type="text" value="D21CQCN01-B" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label>Ngành</label>
+                            <input type="text" value="Công nghệ thông tin" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label>Khóa học</label>
+                            <input type="text" value="2021-2025" disabled>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Thông tin liên hệ</h3>
+                        <span class="badge badge-success">Có thể chỉnh sửa</span>
+                    </div>
+                    <div class="card-body">
+                        <form id="contact-form">
+                            <div class="form-group">
+                                <label for="phone">Số điện thoại</label>
+                                <input type="tel" id="phone" value="0123456789">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" value="nguyenvana@ptit.edu.vn">
+                            </div>
+                            <div class="form-group">
+                                <label for="address">Địa chỉ liên hệ</label>
+                                <textarea id="address" rows="3">Số 122 Hoàng Quốc Việt, Nghĩa Tân, Cầu Giấy, Hà Nội</textarea>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="updateContact()">
+                                Cập nhật thông tin
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Đổi mật khẩu</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="password-form">
+                            <div class="form-group">
+                                <label for="current-password">Mật khẩu hiện tại</label>
+                                <input type="password" id="current-password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="new-password">Mật khẩu mới</label>
+                                <input type="password" id="new-password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirm-password">Xác nhận mật khẩu mới</label>
+                                <input type="password" id="confirm-password" required>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="changePassword()">
+                                Đổi mật khẩu
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Biên lai -->
+    <div id="receipt-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Biên lai thanh toán</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="receipt">
+                    <div class="receipt-header">
+                        <div class="logo-circle large">PTIT</div>
+                        <h2>HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG</h2>
+                        <p>Số 122 Hoàng Quốc Việt, Nghĩa Tân, Cầu Giấy, Hà Nội</p>
+                    </div>
+                    <h3 class="receipt-title">BIÊN LAI THANH TOÁN HỌC PHÍ</h3>
+                    <div class="receipt-info">
+                        <div class="info-row">
+                            <span>Mã giao dịch:</span>
+                            <strong id="receipt-id">GD202410001</strong>
+                        </div>
+                        <div class="info-row">
+                            <span>Ngày giao dịch:</span>
+                            <strong id="receipt-date">15/10/2024 14:30</strong>
+                        </div>
+                        <div class="info-row">
+                            <span>Sinh viên:</span>
+                            <strong>Nguyễn Văn A</strong>
+                        </div>
+                        <div class="info-row">
+                            <span>Mã sinh viên:</span>
+                            <strong>B21DCCN001</strong>
+                        </div>
+                        <div class="info-row">
+                            <span>Lớp:</span>
+                            <strong>D21CQCN01-B</strong>
+                        </div>
+                        <div class="info-row">
+                            <span>Nội dung:</span>
+                            <strong id="receipt-content">Học phí kỳ 2/2023-2024</strong>
+                        </div>
+                        <div class="info-row total">
+                            <span>Số tiền:</span>
+                            <strong id="receipt-amount">7.500.000 đ</strong>
+                        </div>
+                    </div>
+                    <div class="receipt-footer">
+                        <p>Biên lai được tạo tự động bởi hệ thống</p>
+                        <button class="btn btn-primary" onclick="printReceipt()">In biên lai</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Quản lý màn hình
+        function showScreen(screenId) {
+            // Xóa active từ tất cả màn hình
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            
+            // Xóa active từ tất cả nav-link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Thêm active cho màn hình được chọn
+            document.getElementById(screenId).classList.add('active');
+            
+            // Thêm active cho nav-link tương ứng
+            event.target.classList.add('active');
+        }
+
+        // Đăng nhập
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username && password) {
+                showScreen('dashboard-screen');
+            }
+        });
+
+        // Đăng xuất
+        function logout() {
+            if (confirm('Bạn có chắc chắn muốn đăng xuất?')) {
+                document.getElementById('login-form').reset();
+                document.querySelectorAll('.screen').forEach(screen => {
+                    screen.classList.remove('active');
+                });
+                document.getElementById('login-screen').classList.add('active');
+            }
+        }
+
+        // Cập nhật tổng thanh toán
+        document.addEventListener('DOMContentLoaded', function() {
+            const checkboxes = document.querySelectorAll('.fee-checkbox');
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', updatePaymentSummary);
+            });
+            updatePaymentSummary();
+        });
+
+        function updatePaymentSummary() {
+            const checkboxes = document.querySelectorAll('.fee-checkbox:checked:not(:disabled)');
+            let total = 0;
+            checkboxes.forEach(cb => {
+                total += parseInt(cb.dataset.amount);
+            });
+            document.getElementById('selected-count').textContent = checkboxes.length;
+            document.getElementById('subtotal').textContent = formatCurrency(total);
+            document.getElementById('total-amount').textContent = formatCurrency(total);
+        }
+
+        function formatCurrency(amount) {
+            return amount.toLocaleString('vi-VN') + ' đ';
+        }
+
+        // Giả lập thanh toán
+        function simulatePayment(result) {
+            const selectedCount = document.querySelectorAll('.fee-checkbox:checked:not(:disabled)').length;
+            
+            if (selectedCount === 0) {
+                alert('⚠ Vui lòng chọn ít nhất một khoản phí để thanh toán!');
+                return;
+            }
+            
+            if (result === 'success') {
+                alert('✓ Thanh toán thành công!\n\nGiao dịch của bạn đã được xử lý thành công.\nBạn có thể xem biên lai trong mục Lịch sử giao dịch.');
+                
+                // Reset checkboxes
+                document.querySelectorAll('.fee-checkbox:checked').forEach(cb => {
+                    cb.checked = false;
+                });
+                updatePaymentSummary();
+                
+                // Chuyển sang màn hình lịch sử
+                setTimeout(() => {
+                    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+                    document.getElementById('history-screen').classList.add('active');
+                }, 500);
+            } else {
+                alert('✗ Thanh toán thất bại!\n\nGiao dịch không thể hoàn tất. Vui lòng thử lại hoặc liên hệ phòng Tài vụ để được hỗ trợ.\n\nHotline: 024.3756.2163');
+            }
+        }
+
+        // Xem biên lai
+        function viewReceipt(transactionId) {
+            // Dữ liệu mẫu cho biên lai
+            const transactions = {
+                'GD202410001': {
+                    id: 'GD202410001',
+                    date: '15/10/2024 14:30',
+                    content: 'Học phí kỳ 2/2023-2024',
+                    amount: '7.500.000 đ'
+                },
+                'GD202409002': {
+                    id: 'GD202409002',
+                    date: '20/09/2024 10:15',
+                    content: 'Học phí kỳ 1/2023-2024',
+                    amount: '8.000.000 đ'
+                },
+                'GD202407004': {
+                    id: 'GD202407004',
+                    date: '05/07/2024 09:20',
+                    content: 'Học phí kỳ 1/2022-2023',
+                    amount: '8.000.000 đ'
+                }
+            };
+            
+            const transaction = transactions[transactionId];
+            if (transaction) {
+                document.getElementById('receipt-id').textContent = transaction.id;
+                document.getElementById('receipt-date').textContent = transaction.date;
+                document.getElementById('receipt-content').textContent = transaction.content;
+                document.getElementById('receipt-amount').textContent = transaction.amount;
+            }
+            
+            document.getElementById('receipt-modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('receipt-modal').classList.remove('active');
+        }
+
+        function printReceipt() {
+            window.print();
+        }
+
+        // Cập nhật thông tin liên hệ
+        function updateContact() {
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const address = document.getElementById('address').value;
+            
+            if (!phone || !email || !address) {
+                alert('⚠ Vui lòng điền đầy đủ thông tin!');
+                return;
+            }
+            
+            // Validate email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('⚠ Email không hợp lệ!');
+                return;
+            }
+            
+            // Validate phone
+            const phoneRegex = /^[0-9]{10,11}$/;
+            if (!phoneRegex.test(phone)) {
+                alert('⚠ Số điện thoại không hợp lệ! Vui lòng nhập 10-11 số.');
+                return;
+            }
+            
+            alert('✓ Cập nhật thông tin liên hệ thành công!\n\nThông tin của bạn đã được lưu vào hệ thống.');
+        }
+
+        // Đổi mật khẩu
+        function changePassword() {
+            const currentPassword = document.getElementById('current-password').value;
+            const newPassword = document.getElementById('new-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            if (!currentPassword || !newPassword || !confirmPassword) {
+                alert('⚠ Vui lòng điền đầy đủ thông tin!');
+                return;
+            }
+            
+            if (newPassword.length < 6) {
+                alert('⚠ Mật khẩu mới phải có ít nhất 6 ký tự!');
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                alert('✗ Mật khẩu xác nhận không khớp!\n\nVui lòng kiểm tra lại mật khẩu xác nhận.');
+                return;
+            }
+            
+            if (currentPassword === newPassword) {
+                alert('⚠ Mật khẩu mới không được trùng với mật khẩu hiện tại!');
+                return;
+            }
+            
+            alert('✓ Đổi mật khẩu thành công!\n\nMật khẩu của bạn đã được cập nhật. Vui lòng đăng nhập lại với mật khẩu mới.');
+            document.getElementById('password-form').reset();
+        }
+
+        // Đóng modal khi click bên ngoài
+        window.onclick = function(event) {
+            const modal = document.getElementById('receipt-modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Xử lý responsive menu
+        let menuOpen = false;
+        function toggleMenu() {
+            const navMenu = document.querySelector('.nav-menu');
+            menuOpen = !menuOpen;
+            if (menuOpen) {
+                navMenu.style.display = 'flex';
+            } else {
+                navMenu.style.display = 'none';
+            }
+        }
+
+        // Đóng menu khi resize màn hình
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                document.querySelector('.nav-menu').style.display = 'flex';
+            } else if (!menuOpen) {
+                document.querySelector('.nav-menu').style.display = 'none';
+            }
+        });
+
+        // Khởi tạo khi trang load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Hệ thống Quản lý Học phí PTIT đã sẵn sàng!');
+            
+            // Set default screen
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById('login-screen').classList.add('active');
+        });
+
+        // Thêm hiệu ứng loading khi chuyển màn hình
+        function showScreenWithLoading(screenId) {
+            // Thêm hiệu ứng fade out
+            const currentScreen = document.querySelector('.screen.active');
+            if (currentScreen) {
+                currentScreen.style.opacity = '0';
+                setTimeout(() => {
+                    currentScreen.classList.remove('active');
+                    currentScreen.style.opacity = '1';
+                    
+                    // Hiển thị màn hình mới
+                    const newScreen = document.getElementById(screenId);
+                    newScreen.style.opacity = '0';
+                    newScreen.classList.add('active');
+                    setTimeout(() => {
+                        newScreen.style.opacity = '1';
+                    }, 50);
+                }, 200);
+            }
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Escape để đóng modal
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+            
+            // Ctrl/Cmd + K để focus vào thanh tìm kiếm (nếu có)
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                // Có thể thêm chức năng tìm kiếm sau
+            }
+        });
+
+        // Prevent form submission on Enter key in profile forms
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') {
+                    e.preventDefault();
+                }
+            });
+        });
+
+        // Auto-save draft (có thể mở rộng sau)
+        let autoSaveTimer;
+        function enableAutoSave() {
+            const forms = document.querySelectorAll('input, textarea');
+            forms.forEach(input => {
+                input.addEventListener('input', function() {
+                    clearTimeout(autoSaveTimer);
+                    autoSaveTimer = setTimeout(() => {
+                        // Lưu nháp tự động
+                        console.log('Auto-saving...');
+                    }, 2000);
+                });
+            });
+        }
+
+        // Confirm trước khi rời trang nếu có thay đổi chưa lưu
+        let hasUnsavedChanges = false;
+        document.querySelectorAll('input, textarea').forEach(input => {
+            input.addEventListener('change', function() {
+                if (!input.disabled) {
+                    hasUnsavedChanges = true;
+                }
+            });
+        });
+
+        window.addEventListener('beforeunload', function(e) {
+            if (hasUnsavedChanges) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+
+        // Format số tiền khi nhập
+        function formatNumberInput(input) {
+            let value = input.value.replace(/\D/g, '');
+            input.value = value.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+
+        // Thêm animation cho cards
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        // Observe tất cả cards
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'all 0.5s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PTIT - Quản trị viên</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-left">
+      <button class="hamburger"><span class="bar"></span></button>
+      <div class="nav-brand"><div class="logo-small">PTIT</div><span>Quản trị hệ thống</span></div>
+    </div>
+    <div class="nav-menu">
+      <a href="#" class="nav-link active" onclick="showScreen(event,'adm-dashboard'); closeMenu()">Dashboard</a>
+      <a href="#" class="nav-link" onclick="showScreen(event,'adm-users'); closeMenu()">Người dùng & Quyền</a>
+      <a href="#" class="nav-link" onclick="showScreen(event,'adm-tuition'); closeMenu()">Cấu hình học phí</a>
+      <a href="#" class="nav-link" onclick="showScreen(event,'adm-logs'); closeMenu()">Nhật ký hệ thống</a>
+    </div>
+    <div class="nav-user"><span class="user-name">Quản trị viên</span><button class="btn-logout" onclick="logout()">Đăng xuất</button></div>
+  </nav>
+
+  <!-- DASHBOARD -->
+  <div id="adm-dashboard" class="screen active">
+    <div class="container">
+      <div class="page-header"><h2>Dashboard</h2><p>Tổng quan hệ thống</p></div>
+      <div class="dashboard-grid">
+        <div class="card"><div class="card-header"><h3>Số người dùng</h3></div><div class="card-body"><div class="stat-value">12.345</div></div></div>
+        <div class="card"><div class="card-header"><h3>Vai trò</h3></div><div class="card-body"><div class="stat-value">3</div></div></div>
+        <div class="card"><div class="card-header"><h3>Nhật ký hôm nay</h3></div><div class="card-body"><div class="stat-value">432</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- USERS & ROLES -->
+  <div id="adm-users" class="screen">
+    <div class="container">
+      <div class="page-header"><h2>Người dùng & Phân quyền</h2><p>Thêm/Sửa/Xóa và gán quyền</p></div>
+      <div class="card"><div class="card-body">
+        <div class="profile-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px,1fr));">
+          <div class="form-group"><label>Mã người dùng</label><input id="u-id" class="input" placeholder="VD: B21DCCN001"/></div>
+          <div class="form-group"><label>Họ tên</label><input id="u-name" class="input"/></div>
+          <div class="form-group"><label>Vai trò</label><select id="u-role" class="input"><option>Sinh viên</option><option>Nhân viên tài vụ</option><option>Quản trị viên</option></select></div>
+          <div class="form-group" style="align-self:flex-end; display:flex; gap:8px;">
+            <button class="btn btn-primary" onclick="addUser()">Thêm mới</button>
+            <button class="btn btn-outline" onclick="updateUser()">Sửa</button>
+            <button class="btn btn-danger" onclick="deleteUser()">Xóa</button>
+          </div>
+        </div>
+        <div class="table-container" style="margin-top:12px;">
+          <table class="data-table" id="user-table">
+            <thead><tr><th>Mã</th><th>Họ tên</th><th>Vai trò</th></tr></thead>
+            <tbody>
+              <tr><td>sv0123</td><td>Nguyễn Văn A</td><td>Sinh viên</td></tr>
+              <tr><td>nvtk123</td><td>CB Tài vụ</td><td>Nhân viên tài vụ</td></tr>
+              <tr><td>qtv123</td><td>Quản trị 1</td><td>Quản trị viên</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- TUITION CONFIG -->
+  <div id="adm-tuition" class="screen">
+    <div class="container">
+      <div class="page-header"><h2>Cấu hình học phí</h2><p>Thiết lập đơn giá/tín chỉ theo hệ, khóa, ngành, kỳ</p></div>
+    <div class="card"><div class="card-body">
+        <div class="form-row" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:16px;">
+          <div class="form-group"><label>Hệ đào tạo</label><select id="t-level" class="input"><option>Đại học</option><option>Liên thông</option></select></div>
+          <div class="form-group"><label>Ngành</label><input id="t-major" class="input" placeholder="VD: CNTT"/></div>
+          <div class="form-group"><label>Khóa</label><input id="t-course" class="input" placeholder="VD: 2021-2025"/></div>
+          <div class="form-group"><label>Kỳ</label><select id="t-term" class="input"><option>Kỳ 1/2024-2025</option><option>Kỳ 2/2024-2025</option></select></div>
+          <div class="form-group"><label>Đơn giá/tín chỉ</label><input id="t-price" class="input" value="450000"/></div>
+          <div class="form-group" style="align-self:flex-end;"><button class="btn btn-primary" onclick="saveTuition()">Lưu cấu hình</button></div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- LOGS -->
+  <div id="adm-logs" class="screen">
+    <div class="container">
+      <div class="page-header"><h2>Nhật ký hệ thống</h2><p>Tra soát hoạt động</p></div>
+      <div class="card"><div class="card-body">
+        <div class="table-container">
+          <table class="data-table" id="log-table">
+            <thead><tr><th>Thời gian</th><th>Người dùng</th><th>Hành động</th></tr></thead>
+            <tbody>
+              <tr><td>30/10/2025 08:30</td><td>qtv123</td><td>Cập nhật cấu hình học phí</td></tr>
+              <tr><td>29/10/2025 21:10</td><td>nvtk123</td><td>Phát hành hóa đơn hàng loạt</td></tr>
+              <tr><td>29/10/2025 14:22</td><td>sv0123</td><td>Thanh toán học phí</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <script>
+    (function(){
+      const body=document.body;
+      const overlay=document.getElementById('navOverlay');
+      let currentMenu=null;
+      function getActiveMenu(){ const s=document.querySelector('.screen.active'); return (s&&s.querySelector('.nav-menu'))||document.querySelector('.navbar .nav-menu'); }
+      function openMenu(m){ if(!m)return; currentMenu=m; m.classList.add('open'); overlay.classList.add('show'); body.classList.add('nav-open','no-scroll'); }
+      function closeMenu(){ if(currentMenu){ currentMenu.classList.remove('open'); currentMenu=null; } overlay.classList.remove('show'); body.classList.remove('nav-open','no-scroll'); }
+      function toggleMenu(m){ m.classList.contains('open')?closeMenu():openMenu(m); }
+      document.querySelectorAll('.hamburger').forEach(btn=>{
+        btn.addEventListener('click',function(){ const s=btn.closest('.screen')||document; const m=s.querySelector('.nav-menu')||getActiveMenu(); toggleMenu(m); });
+      });
+      overlay.addEventListener('click',closeMenu);
+      window.addEventListener('keydown',e=>{ if(e.key==='Escape') closeMenu(); });
+      window.closeMenu=closeMenu;
+    })();
+  </script>
+
+  <script>
+    function showScreen(evt,id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); document.getElementById(id).classList.add('active'); document.querySelectorAll('.nav-link').forEach(a=>a.classList.remove('active')); if(evt&&evt.currentTarget) evt.currentTarget.classList.add('active'); }
+    function logout(){ window.location.href='index.html'; }
+
+    function addUser(){ alert('Đã thêm (demo).'); }
+    function updateUser(){ alert('Đã cập nhật (demo).'); }
+    function deleteUser(){ alert('Đã xóa (demo).'); }
+    function saveTuition(){ alert('Đã lưu cấu hình (demo).'); }
+  </script>
+</body>
+</html>

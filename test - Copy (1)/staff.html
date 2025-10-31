@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PTIT - Tài vụ</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-left">
+      <button class="hamburger"><span class="bar"></span></button>
+      <div class="nav-brand"><div class="logo-small">PTIT</div><span>Tài vụ - Quản lý Học phí</span></div>
+    </div>
+    <div class="nav-menu">
+      <a href="#" class="nav-link active" onclick="showScreen(event,'tv-dashboard'); closeMenu()">Dashboard</a>
+      <a href="#" class="nav-link" onclick="showScreen(event,'tv-invoice'); closeMenu()">Lập hóa đơn</a>
+      <a href="#" class="nav-link" onclick="showScreen(event,'tv-counter'); closeMenu()">Thu tại quầy</a>
+      <a href="#" class="nav-link" onclick="showScreen(event,'tv-report'); closeMenu()">Báo cáo</a>
+    </div>
+    <div class="nav-user"><span class="user-name">CB Tài vụ</span><button class="btn-logout" onclick="logout()">Đăng xuất</button></div>
+  </nav>
+
+  <!-- DASHBOARD TÀI VỤ -->
+  <div id="tv-dashboard" class="screen active">
+    <div class="container">
+      <div class="page-header"><h2>Dashboard Tài vụ</h2><p>Thống kê tổng quan</p></div>
+
+      <div class="dashboard-grid">
+        <div class="card"><div class="card-header"><h3>Tổng thu trong kỳ</h3></div><div class="card-body"><div class="stat-value success">12.350.000.000 đ</div></div></div>
+        <div class="card"><div class="card-header"><h3>Tổng nợ còn lại</h3></div><div class="card-body"><div class="stat-value">3.420.000.000 đ</div></div></div>
+        <div class="card"><div class="card-header"><h3>Số SV đã hoàn thành</h3></div><div class="card-body"><div class="stat-value success">8.912</div></div></div>
+        <div class="card"><div class="card-header"><h3>Số SV chưa nộp</h3></div><div class="card-body"><div class="stat-value">1.204</div></div></div>
+
+        <div class="card" style="grid-column: span 2;">
+          <div class="card-header"><h3>Doanh thu theo ngày</h3></div>
+          <div class="card-body">
+            <svg viewBox="0 0 600 220" width="100%" height="220">
+              <rect x="50" y="20" width="40" height="180" fill="#e5e7eb"></rect>
+              <rect x="120" y="60" width="40" height="140" fill="#e5e7eb"></rect>
+              <rect x="190" y="80" width="40" height="120" fill="#e5e7eb"></rect>
+              <rect x="260" y="50" width="40" height="150" fill="#e5e7eb"></rect>
+              <rect x="330" y="90" width="40" height="110" fill="#e5e7eb"></rect>
+              <rect x="400" y="40" width="40" height="160" fill="#e5e7eb"></rect>
+              <rect x="470" y="70" width="40" height="130" fill="#e5e7eb"></rect>
+              <rect x="50" y="80" width="40" height="120" fill="#b73438"></rect>
+              <rect x="120" y="110" width="40" height="90" fill="#b73438"></rect>
+              <rect x="190" y="100" width="40" height="100" fill="#b73438"></rect>
+              <rect x="260" y="70" width="40" height="130" fill="#b73438"></rect>
+              <rect x="330" y="120" width="40" height="80" fill="#b73438"></rect>
+              <rect x="400" y="60" width="40" height="140" fill="#b73438"></rect>
+              <rect x="470" y="90" width="40" height="110" fill="#b73438"></rect>
+            </svg>
+          </div>
+        </div>
+
+        <div class="card" style="grid-column: span 2;">
+          <div class="card-header"><h3>Tỷ lệ nộp theo khoa/ngành</h3></div>
+          <div class="card-body">
+            <svg viewBox="0 0 600 220" width="100%" height="220">
+              <rect x="60" y="30" width="60" height="160" fill="#e8bebf"></rect>
+              <rect x="160" y="50" width="60" height="140" fill="#e8bebf"></rect>
+              <rect x="260" y="70" width="60" height="120" fill="#e8bebf"></rect>
+              <rect x="360" y="40" width="60" height="150" fill="#e8bebf"></rect>
+              <rect x="460" y="90" width="60" height="100" fill="#e8bebf"></rect>
+              <rect x="60" y="80" width="60" height="110" fill="#b73438"></rect>
+              <rect x="160" y="100" width="60" height="90" fill="#b73438"></rect>
+              <rect x="260" y="120" width="60" height="70" fill="#b73438"></rect>
+              <rect x="360" y="80" width="60" height="110" fill="#b73438"></rect>
+              <rect x="460" y="130" width="60" height="60" fill="#b73438"></rect>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LẬP HÓA ĐƠN -->
+  <div id="tv-invoice" class="screen">
+    <div class="container">
+      <div class="page-header"><h2>Lập hóa đơn</h2><p>Hai luồng nghiệp vụ: tạo hàng loạt theo tín chỉ hoặc import Excel</p></div>
+
+      <div class="card"><div class="card-header"><h3>Tạo hàng loạt (Theo tín chỉ)</h3></div>
+        <div class="card-body">
+          <div class="profile-grid" style="grid-template-columns: repeat(auto-fit,minmax(260px,1fr));">
+            <div class="form-group"><label>Học kỳ</label><select id="bulk-term" class="input"><option>Kỳ 1/2024-2025</option><option>Kỳ 2/2024-2025</option></select></div>
+            <div class="form-group"><label>Đơn giá/tín chỉ</label><input id="bulk-price" class="input" value="450000"/></div>
+            <div class="form-group"><label>Áp dụng cho</label><select id="bulk-scope" class="input"><option>Toàn trường</option><option>Theo khoa/ngành</option><option>Theo lớp</option></select></div>
+            <div class="form-group" style="align-self:flex-end;"><button class="btn btn-primary" onclick="calcBulk()">Hệ thống tính toán</button></div>
+          </div>
+
+          <div id="bulk-preview" class="card" style="margin-top:16px; display:none;">
+            <div class="card-header"><h3>Xem trước hóa đơn</h3><span class="badge badge-info" id="bulk-count">0 bản ghi</span></div>
+            <div class="card-body">
+              <div class="table-container">
+                <table class="data-table" id="bulk-table">
+                  <thead><tr><th>Mã SV</th><th>Họ tên</th><th>Lớp</th><th>Tín chỉ</th><th>Đơn giá/TC</th><th>Thành tiền</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end;">
+                <button class="btn btn-outline" onclick="hidePreview()">Hủy</button>
+                <button class="btn btn-success" onclick="publishBulk()">Xác nhận & Phát hành hóa đơn</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;"><div class="card-header"><h3>Import từ Excel</h3></div>
+        <div class="card-body">
+          <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+            <button class="btn btn-outline" onclick="downloadTemplate()">Tải file mẫu</button>
+            <div id="dropzone" style="flex:1; border:2px dashed var(--gray-300); border-radius:8px; padding:20px; text-align:center;">
+              Kéo - thả file Excel vào đây hoặc <label style="color:var(--primary-color); cursor:pointer;"><input id="file-input" type="file" accept=".xlsx,.xls" style="display:none;"> bấm để chọn</label>
+            </div>
+            <button class="btn btn-primary" onclick="importExcel()">Import</button>
+          </div>
+          <p style="margin-top:8px; color:var(--gray-600); font-size:13px;">Hệ thống sẽ kiểm tra định dạng, hợp lệ dữ liệu trước khi ghi vào sổ.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THU TẠI QUẦY -->
+  <div id="tv-counter" class="screen">
+    <div class="container">
+      <div class="page-header"><h2>Ghi nhận thanh toán (Tại quầy)</h2><p>Nhập liệu nhanh – in biên lai</p></div>
+      <div class="card"><div class="card-body">
+        <div class="form-group"><label>Tìm sinh viên (Mã SV / Họ tên)</label><input id="counter-q" class="input" placeholder="VD: B21DCCN001 hoặc Nguyễn Văn A"/></div>
+        <div id="counter-debt" style="display:none;">
+          <div class="debt-details" style="margin-top:12px;">
+            <div class="detail-item"><span>Học phí kỳ 1/2024-2025</span><span class="amount">8.000.000 đ</span></div>
+            <div class="detail-item"><span>Học phí kỳ 2/2024-2025</span><span class="amount">7.500.000 đ</span></div>
+          </div>
+          <div class="profile-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); margin-top:12px;">
+            <div class="form-group"><label>Số tiền thu</label><input id="counter-amt" class="input" value="15500000" oninput="this.value=this.value.replace(/\\D/g,'')"></div>
+            <div class="form-group"><label>Phương thức</label><select id="counter-method" class="input"><option>Tiền mặt</option><option>Chuyển khoản</option></select></div>
+            <div class="form-group" style="align-self:flex-end;"><button class="btn btn-success" onclick="counterConfirm()">Xác nhận & In biên lai</button></div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- BÁO CÁO -->
+  <div id="tv-report" class="screen">
+    <div class="container">
+      <div class="page-header"><h2>Lập báo cáo</h2><p>Bộ lọc mạnh & Export Excel</p></div>
+      <div class="card"><div class="card-body">
+        <div class="profile-grid" style="grid-template-columns: repeat(auto-fit,minmax(220px,1fr));">
+          <div class="form-group"><label>Học kỳ</label><select id="r-term" class="input"><option>Tất cả</option><option>Kỳ 1/2024-2025</option><option>Kỳ 2/2024-2025</option></select></div>
+          <div class="form-group"><label>Lớp</label><input id="r-class" class="input" placeholder="VD: D21CQCN01-B"/></div>
+          <div class="form-group"><label>Ngành</label><input id="r-major" class="input" placeholder="VD: CNTT"/></div>
+          <div class="form-group"><label>Trạng thái</label><select id="r-status" class="input"><option>Tất cả</option><option>Đã nộp</option><option>Chưa nộp</option><option>Quá hạn</option></select></div>
+          <div class="form-group" style="align-self:flex-end;"><button class="btn btn-primary" onclick="runReport()">Lọc</button></div>
+        </div>
+
+        <div class="table-container" style="margin-top:12px;">
+          <table class="data-table" id="r-table">
+            <thead><tr><th>Mã SV</th><th>Họ tên</th><th>Lớp</th><th>Ngành</th><th>Trạng thái</th><th>Công nợ</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; margin-top:12px;">
+          <button class="btn btn-outline" onclick="exportExcel()">Export ra Excel</button>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <script>
+    (function(){
+      const body=document.body;
+      const overlay=document.getElementById('navOverlay');
+      let currentMenu=null;
+      function getActiveMenu(){ const s=document.querySelector('.screen.active'); return (s&&s.querySelector('.nav-menu'))||document.querySelector('.navbar .nav-menu'); }
+      function openMenu(m){ if(!m)return; currentMenu=m; m.classList.add('open'); overlay.classList.add('show'); body.classList.add('nav-open','no-scroll'); }
+      function closeMenu(){ if(currentMenu){ currentMenu.classList.remove('open'); currentMenu=null; } overlay.classList.remove('show'); body.classList.remove('nav-open','no-scroll'); }
+      function toggleMenu(m){ m.classList.contains('open')?closeMenu():openMenu(m); }
+      document.querySelectorAll('.hamburger').forEach(btn=>{
+        btn.addEventListener('click',function(){ const s=btn.closest('.screen')||document; const m=s.querySelector('.nav-menu')||getActiveMenu(); toggleMenu(m); });
+      });
+      overlay.addEventListener('click',closeMenu);
+      window.addEventListener('keydown',e=>{ if(e.key==='Escape') closeMenu(); });
+      window.closeMenu=closeMenu;
+    })();
+  </script>
+
+  <script>
+    function showScreen(evt,id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); document.getElementById(id).classList.add('active'); document.querySelectorAll('.nav-link').forEach(a=>a.classList.remove('active')); if(evt&&evt.currentTarget) evt.currentTarget.classList.add('active'); }
+    function logout(){ window.location.href='index.html'; }
+
+    // Bulk invoice demo
+    function calcBulk(){
+      const tbody=document.querySelector('#bulk-table tbody'); tbody.innerHTML='';
+      const price = parseInt(document.getElementById('bulk-price').value||'0',10);
+      const mock=[['B21DCCN001','Nguyễn Văn A','D21CQCN01-B',15],['B21DCCN002','Trần Thị B','D21CQCN01-B',14],['B21DCCN003','Phạm Văn C','D21CQCN02-B',16]];
+      mock.forEach(r=>{
+        const tr=document.createElement('tr');
+        const tt=r[3]*price; tr.innerHTML=`<td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${price.toLocaleString('vi-VN')}</td><td>${tt.toLocaleString('vi-VN')}</td>`;
+        tbody.appendChild(tr);
+      });
+      document.getElementById('bulk-count').textContent=mock.length+' bản ghi';
+      document.getElementById('bulk-preview').style.display='block';
+    }
+    function hidePreview(){ document.getElementById('bulk-preview').style.display='none'; }
+    function publishBulk(){ alert('Đã phát hành hóa đơn hàng loạt (demo).'); hidePreview(); }
+
+    // Import excel demo
+    function downloadTemplate(){ alert('Tải file mẫu (demo)'); }
+    const dropzone=document.getElementById('dropzone'); const fileInput=document.getElementById('file-input');
+    dropzone.addEventListener('click',()=>fileInput.click());
+    dropzone.addEventListener('dragover',e=>{ e.preventDefault(); dropzone.style.background='#f9fafb'; });
+    dropzone.addEventListener('dragleave',()=>{ dropzone.style.background='transparent'; });
+    dropzone.addEventListener('drop',e=>{ e.preventDefault(); alert('Đã nhận file: '+(e.dataTransfer.files[0]?.name||'unknown')); dropzone.style.background='transparent'; });
+    function importExcel(){ alert('Import thành công (demo)'); }
+
+    // Counter demo
+    const counterQ=document.getElementById('counter-q');
+    counterQ.addEventListener('keypress',e=>{ if(e.key==='Enter'){ e.preventDefault(); document.getElementById('counter-debt').style.display='block'; } });
+    function counterConfirm(){ alert('Đã ghi nhận & in biên lai (demo)'); }
+
+    // Report demo
+    function runReport(){
+      const tbody=document.querySelector('#r-table tbody'); tbody.innerHTML='';
+      const rows=[['B21DCCN001','Nguyễn Văn A','D21CQCN01-B','CNTT','Đã nộp','0'],['B21DCCN045','Đặng Minh K','D21CQAT01-B','ATTT','Quá hạn','2.400.000'],['B21DCCN078','Vũ Hải Y','D21CQCN02-B','CNTT','Chưa nộp','15.500.000']];
+      rows.forEach(r=>{ const tr=document.createElement('tr'); tr.innerHTML=r.map((c,i)=> i===5?`<td class="amount-cell">${c} đ</td>`:`<td>${c}</td>`).join(''); tbody.appendChild(tr); });
+    }
+    function exportExcel(){ alert('Đã export ra Excel (demo).'); }
+  </script>
+</body>
+</html>
